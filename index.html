@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <title>CHIP-8 Emulator</title>
+    <style>
+      body {
+        background-color: #222;
+        color: #ddd;
+        text-align: center;
+      }
+        
+        
+      canvas {
+        background: #ccc;
+        display: inline-block;
+        margin: 10px auto;
+        outline: none; /* フォーカス枠を消す */
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <input type="file" id="file" accept=".ch8,.rom" />
+      <input type="button" id="run" value="Run" disabled />
+      <input type="button" id="stop" value="Stop" disabled />
+      <input type="button" id="step" value="Step" disabled />
+      <select id="platformSelect">
+        <option value="CHIP8">CHIP-8</option>
+        <option value="SCHIP_MODERN">SCHIP Modern</option>
+        <option value="SCHIP_LEGACY">SCHIP Legacy</option>
+        <option value="XOCHIP" selected>XO-CHIP</option>
+      </select>
+    </div>
+    <canvas id="chip8Canvas" width="384" height="192" tabindex="0"></canvas>
+    <canvas id="debugCanvas" width="512" height="192" tabindex="0"></canvas>   
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
